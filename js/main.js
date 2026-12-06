@@ -1,5 +1,5 @@
 // First Line – navigatie, formulieren (FormSubmit) en galerij-lightbox.
-// FormSubmit: inzendingen gaan naar events@firstlinekranevo.com (voorlopig, campagne-adres); de eerste inzending vraagt een activatie via mail.
+// FormSubmit: inzendingen gaan naar kranevo.firstline@gmail.com; de eerste inzending vraagt een activatie via mail.
 (function () {
   // Mobiel menu
   var toggle = document.querySelector('.nav-toggle');
@@ -70,6 +70,20 @@
           setStatus(T.err, 'err');
         })
         .finally(function () { button.disabled = false; });
+    });
+  });
+
+  // Kaart: Google Maps pas laden als de bezoeker erom vraagt
+  document.querySelectorAll('[data-map-load]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.map-placeholder');
+      var iframe = document.createElement('iframe');
+      iframe.src = box.getAttribute('data-map-src');
+      iframe.title = box.getAttribute('data-map-title');
+      iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      box.innerHTML = '';
+      box.appendChild(iframe);
+      box.classList.add('loaded');
     });
   });
 

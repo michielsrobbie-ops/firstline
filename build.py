@@ -12,19 +12,22 @@ In src mag je gebruiken:
 Gebruik:  python3 build.py
 Na een wijziging aan css/js: VERSION ophogen, anders zien bezoekers de oude versie.
 """
+import datetime
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).parent
-VERSION = "20261023d"
-KEYS = ["home", "weddings", "corporate", "gallery", "contact"]
+VERSION = "20261206"
+# Pagina's in het hoofdmenu; "privacy" wordt wel gebouwd maar staat alleen in de footer.
+NAV_KEYS = ["home", "weddings", "corporate", "gallery", "contact"]
+KEYS = NAV_KEYS + ["privacy"]
 
 LANGS = {
     "bg": {
         "dir": "",
         "label": "BG",
         "pages": {"home": "index.html", "weddings": "svatbi.html", "corporate": "firmeni-tarzhestva.html",
-                  "gallery": "galeria.html", "contact": "kontakt.html"},
+                  "gallery": "galeria.html", "contact": "kontakt.html", "privacy": "poveritelnost.html"},
         "nav": {"home": "Начало", "weddings": "Сватби", "corporate": "Фирмени тържества",
                 "gallery": "Галерия", "contact": "Контакт"},
         "t": {"phone_label": "088 686 1001", "inquiry": "Запитване", "menu": "Меню", "nav_aria": "Основна навигация", "home_aria": "First Line – начало",
@@ -32,13 +35,16 @@ LANGS = {
               "pages_aria": "Страници", "lang_aria": "Език", "gallery_title": "Галерия – First Line, Кранево",
               "gallery_desc": "Снимки на First Line Restaurant & Bar на Централния плаж в Кранево: залата, плажът, сватби и събития.",
               "gallery_h1": "Галерия", "gallery_lead": "Залата, плажът и събитията, които сме организирали.",
-              "photo": "Снимка", "close": "Затвори", "prev": "Предишна снимка", "next": "Следваща снимка"},
+              "photo": "Снимка", "close": "Затвори", "prev": "Предишна снимка", "next": "Следваща снимка",
+              "tagline": "Ресторант и бар на първа линия на Централния плаж в Кранево. Сватби, фирмени тържества и вечери край морето.",
+              "contact_title": "Контакт", "pages_title": "Страници", "privacy_label": "Политика за поверителност",
+              "copyright": "First Line Restaurant & Bar, Кранево", "rights": "Всички права запазени."},
     },
     "en": {
         "dir": "en/",
         "label": "EN",
         "pages": {"home": "index.html", "weddings": "weddings.html", "corporate": "corporate-events.html",
-                  "gallery": "gallery.html", "contact": "contact.html"},
+                  "gallery": "gallery.html", "contact": "contact.html", "privacy": "privacy.html"},
         "nav": {"home": "Home", "weddings": "Weddings", "corporate": "Corporate events",
                 "gallery": "Gallery", "contact": "Contact"},
         "t": {"phone_label": "+359 88 686 1001", "inquiry": "Enquire", "menu": "Menu", "nav_aria": "Main navigation", "home_aria": "First Line – home",
@@ -46,13 +52,16 @@ LANGS = {
               "pages_aria": "Pages", "lang_aria": "Language", "gallery_title": "Gallery – First Line, Kranevo",
               "gallery_desc": "Photos of First Line Restaurant & Bar on Central Beach in Kranevo: the venue, the beach, weddings and events.",
               "gallery_h1": "Gallery", "gallery_lead": "The venue, the beach and the events we have hosted.",
-              "photo": "Photo", "close": "Close", "prev": "Previous photo", "next": "Next photo"},
+              "photo": "Photo", "close": "Close", "prev": "Previous photo", "next": "Next photo",
+              "tagline": "Restaurant and bar right on Central Beach in Kranevo. Weddings, corporate events and evenings by the sea.",
+              "contact_title": "Contact", "pages_title": "Pages", "privacy_label": "Privacy policy",
+              "copyright": "First Line Restaurant & Bar, Kranevo", "rights": "All rights reserved."},
     },
     "ru": {
         "dir": "ru/",
         "label": "RU",
         "pages": {"home": "index.html", "weddings": "svadby.html", "corporate": "korporativy.html",
-                  "gallery": "galereya.html", "contact": "kontakty.html"},
+                  "gallery": "galereya.html", "contact": "kontakty.html", "privacy": "konfidencialnost.html"},
         "nav": {"home": "Главная", "weddings": "Свадьбы", "corporate": "Корпоративы",
                 "gallery": "Галерея", "contact": "Контакты"},
         "t": {"phone_label": "+359 88 686 1001", "inquiry": "Запрос", "menu": "Меню", "nav_aria": "Основная навигация", "home_aria": "First Line – главная",
@@ -60,7 +69,10 @@ LANGS = {
               "pages_aria": "Страницы", "lang_aria": "Язык", "gallery_title": "Галерея – First Line, Кранево",
               "gallery_desc": "Фотографии First Line Restaurant & Bar на Центральном пляже в Кранево: зал, пляж, свадьбы и мероприятия.",
               "gallery_h1": "Галерея", "gallery_lead": "Зал, пляж и мероприятия, которые мы организовали.",
-              "photo": "Фото", "close": "Закрыть", "prev": "Предыдущее фото", "next": "Следующее фото"},
+              "photo": "Фото", "close": "Закрыть", "prev": "Предыдущее фото", "next": "Следующее фото",
+              "tagline": "Ресторан и бар на первой линии Центрального пляжа в Кранево. Свадьбы, корпоративы и вечера у моря.",
+              "contact_title": "Контакты", "pages_title": "Страницы", "privacy_label": "Политика конфиденциальности",
+              "copyright": "First Line Restaurant & Bar, Кранево", "rights": "Все права защищены."},
     },
 }
 
@@ -135,25 +147,36 @@ HEADER = """
 
 FOOTER = """
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <img src="{base}img/logo-600.png" alt="First Line Beach Restaurant &amp; Bar" width="600" height="189" class="footer-logo">
-    <div class="footer-contact">
-      <p>First Line Restaurant &amp; Bar</p>
-      <p>{address}</p>
-      <p><a href="tel:+359886861001">+359 88 686 1001</a></p>
-      <p><a href="mailto:kranevo.firstline@gmail.com">kranevo.firstline@gmail.com</a></p>
-    </div>
-    <nav class="footer-nav" aria-label="{pages_aria}">
-      <ul>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="{base}img/logo-600.png" alt="First Line Beach Restaurant &amp; Bar" width="600" height="189" class="footer-logo">
+        <p>{tagline}</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">{contact_title}</h2>
+        <p>{address}</p>
+        <p><a href="tel:+359886861001">{phone_label}</a></p>
+        <p><a href="mailto:kranevo.firstline@gmail.com">kranevo.firstline@gmail.com</a></p>
+      </div>
+      <nav class="footer-col footer-nav" aria-label="{pages_aria}">
+        <h2 class="footer-title">{pages_title}</h2>
+        <ul>
 {footer_items}
-      </ul>
-    </nav>
-    <div class="footer-contact">
-      <p>{follow}</p>
-      <p><a href="https://www.facebook.com/firstlinebar" rel="noopener">Facebook</a></p>
-      <p><a href="https://www.instagram.com/first_line_restaurant_kranevo/" rel="noopener">Instagram</a></p>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-title">{follow}</h2>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/firstlinebar" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M13.5 21v-7.2h2.4l.4-2.9h-2.8V9.1c0-.8.3-1.4 1.4-1.4h1.5V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5V21h3z"/></svg></a>
+          <a href="https://www.instagram.com/first_line_restaurant_kranevo/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle class="fill" cx="17.2" cy="6.8" r="1"/></svg></a>
+        </div>
+      </div>
     </div>
-    <p class="credit">{site}: <a href="https://maxxmarketing.eu" rel="noopener">MaxxMarketing</a></p>
+    <div class="footer-bottom">
+      <p>&copy; {year} {copyright}. {rights}</p>
+      <p><a href="{privacy}">{privacy_label}</a><span class="sep">&middot;</span>{site}: <a href="https://maxxmarketing.eu" rel="noopener">MaxxMarketing</a></p>
+    </div>
   </div>
 </footer>
 
@@ -261,9 +284,9 @@ def build():
             nav_items = "\n".join(
                 '        <li><a href="%s"%s>%s</a></li>'
                 % (L["pages"][k], ' aria-current="page"' if k == key else "", L["nav"][k])
-                for k in KEYS
+                for k in NAV_KEYS
             )
-            footer_items = "\n".join(f'        <li><a href="{L["pages"][k]}">{L["nav"][k]}</a></li>' for k in KEYS)
+            footer_items = "\n".join(f'          <li><a href="{L["pages"][k]}">{L["nav"][k]}</a></li>' for k in NAV_KEYS)
             lang_items = "\n".join(
                 '        <a href="%s" hreflang="%s" lang="%s"%s>%s</a>'
                 % (rel(code, c, key), c, c, ' aria-current="true"' if c == code else "", LANGS[c]["label"])
@@ -278,7 +301,8 @@ def build():
                 + HEADER.format(base=base, nav_items=nav_items, lang_items=lang_items,
                                 home=L["pages"]["home"], contact=L["pages"]["contact"], **L["t"])
                 + body.strip("\n") + "\n"
-                + FOOTER.format(base=base, footer_items=footer_items, version=VERSION, **L["t"])
+                + FOOTER.format(base=base, footer_items=footer_items, version=VERSION, year=datetime.date.today().year,
+                                privacy=L["pages"]["privacy"], **L["t"])
             )
             out = outdir / L["pages"][key]
             out.write_text(html, encoding="utf-8")
