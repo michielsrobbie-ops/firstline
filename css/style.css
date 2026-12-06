@@ -871,3 +871,6 @@ details.cond .cond-body strong { color: var(--ink); }
   .lang-switch a { min-width: 32px; padding: 0 4px; }
   .header-actions { gap: 6px; }
 }
+
+/* Restaurant & bar op de home */
+.food-grid { margin-top: clamp(32px, 5vw, 56px); }

@@ -17,7 +17,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).parent
-VERSION = "20261206"
+VERSION = "20261206b"
 # Pagina's in het hoofdmenu; "privacy" wordt wel gebouwd maar staat alleen in de footer.
 NAV_KEYS = ["home", "weddings", "corporate", "gallery", "contact"]
 KEYS = NAV_KEYS + ["privacy"]
@@ -80,22 +80,25 @@ LANGS = {
 GALLERY_ALTS = [
     (1, "Залата, подредена с кръгли маси за празнично събитие", "The hall set with round tables for a celebration", "Зал с круглыми столами, сервированными для праздника"),
     (2, "Арка за изнесен ритуал на плажа", "Ceremony arch on the beach", "Арка для выездной церемонии на пляже"),
-    (3, "Лаундж със стъклени стени към плажа", "Lounge with glass walls facing the beach", "Лаунж со стеклянными стенами с видом на пляж"),
+    (3, "Залата с кресла и изглед към морето", "The hall with armchairs and a sea view", "Зал с креслами и видом на море"),
     (4, "Кръгла маса с изглед към морето", "Round table with a sea view", "Круглый стол с видом на море"),
     (5, "Младоженци с кумове на плажа", "Bride and groom with their witnesses on the beach", "Молодожёны со свидетелями на пляже"),
     (6, "Маса на младоженците с цветя", "Head table decorated with flowers", "Стол молодожёнов, украшенный цветами"),
-    (7, "Лаундж с кресла и маси", "Lounge with armchairs and tables", "Лаунж с креслами и столиками"),
+    (7, "Барът в залата", "The bar in the hall", "Бар в зале"),
     (8, "Пътеката към морето вечер", "The boardwalk to the sea in the evening", "Дорожка к морю вечером"),
     (9, "Дълга маса с бели столове", "Long table with white chairs", "Длинный стол с белыми стульями"),
     (10, "Подредена маса с цветя и изглед към плажа", "Table set with flowers and a beach view", "Сервированный стол с цветами и видом на пляж"),
     (11, "Маса на младоженците с бели цветя", "Head table with white flowers", "Стол молодожёнов с белыми цветами"),
-    (12, "Лаундж с дивани в залата", "Lounge sofas in the hall", "Диваны в лаунж-зоне зала"),
+    (12, "Лаундж с дивани и изглед към морето", "Lounge sofas with a sea view", "Диваны в лаунж-зоне с видом на море"),
     (13, "Маса на младоженците със сухи цветя", "Head table with dried flowers", "Стол молодожёнов с сухоцветами"),
     (14, "Украса на плажа пред ресторанта", "Beach decoration in front of the restaurant", "Украшения на пляже перед рестораном"),
-    (15, "Кресла и маса в залата", "Armchairs and table in the hall", "Кресла и стол в зале"),
+    (15, "Фотостена с надпис First Line", "Photo wall with the First Line sign", "Фотостена с надписью First Line"),
     (16, "Маса на младоженците с пастелни цветя", "Head table with pastel flowers", "Стол молодожёнов с пастельными цветами"),
     (17, "Подредена маса с плетени кресла", "Table set with wicker armchairs", "Сервированный стол с плетёными креслами"),
-    (18, "Залата с дивани до прозорците", "The hall with sofas by the windows", "Зал с диванами у окон"),
+    (18, "Маси на терасата с изглед към плажа", "Tables on the terrace overlooking the beach", "Столики на террасе с видом на пляж"),
+    (19, "Роял и фотостена в залата", "Grand piano and photo wall in the hall", "Рояль и фотостена в зале"),
+    (20, "Коктейл на плажа", "A cocktail on the beach", "Коктейль на пляже"),
+    (21, "Ястия от ресторанта", "Dishes from the restaurant", "Блюда из ресторана"),
 ]
 GALLERY_SIZES = {}  # gevuld bij het bouwen
 
